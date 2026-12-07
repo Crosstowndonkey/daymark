@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Daymark
+Comment=Plan your day and focus on what matters
+Exec=daymark
+TryExec=daymark
+Icon=io.daymark.Daymark
+Terminal=false
+Categories=Office;
+StartupNotify=true
+Actions=AddTask;
+
+[Desktop Action AddTask]
+Name=Add a task
+Exec=daymark --add

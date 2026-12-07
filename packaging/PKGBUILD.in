@@ -1,0 +1,21 @@
+pkgname=daymark
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc='Offline personal tasks, reminders and focus sessions for KDE'
+arch=('any')
+license=('LicenseRef-Daymark-Undeclared')
+depends=('python' 'pyside6' 'libnotify')
+source=("daymark-${pkgver}-linux.tar.gz")
+sha256sums=('@SHA256@')
+options=('!debug')
+
+package() {
+    cd "$srcdir/daymark-$pkgver"
+    install -Dm755 packaging/daymark "$pkgdir/usr/bin/daymark"
+    install -d "$pkgdir/usr/lib/daymark/daymark"
+    install -m644 daymark/*.py "$pkgdir/usr/lib/daymark/daymark/"
+    install -Dm644 daymark.svg "$pkgdir/usr/lib/daymark/daymark.svg"
+    install -Dm644 daymark.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.daymark.Daymark.svg"
+    install -Dm644 io.daymark.Daymark.desktop "$pkgdir/usr/share/applications/io.daymark.Daymark.desktop"
+    install -Dm644 README.md "$pkgdir/usr/share/doc/daymark/README.md"
+}
